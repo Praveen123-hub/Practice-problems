@@ -1,0 +1,22 @@
+n = int(input())
+total = 0
+for i in range(n):
+    data = input().split()
+    name = data[0]
+    t = int(data[1])
+    r = int(data[2])
+    if r < t:
+        print(name +": INVALID")
+    else:
+        d = r - t
+        if d <= 14:
+            f = 0
+        elif d <= 21:
+            f = (d- 14) * 2
+        else:
+            f = (7 * 2) + (d - 21) * 5 
+        if f > 100:
+            f = 100
+        total = total + f
+        print(name + ":", d, "days, fine", f)
+print("Collected:", total)
